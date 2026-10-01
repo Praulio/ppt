@@ -40,11 +40,18 @@
   /* escala: contenedor fijo (#vp) → cualquier proporción; en teléfono vertical el escenario gira 90° para aprovechar el largo */
   const vp = document.getElementById('vp');
   let rotated = false;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  if (touch) document.documentElement.classList.add('touch');
   const fit = () => {
     const w = vp.clientWidth || innerWidth, h = vp.clientHeight || innerHeight;
     rotated = false;      // nunca se gira: en vertical se ve igual, más pequeña, con la barra de flechas abajo
     const k = rotated ? Math.min(h / 1920, w / 1080) : Math.min(w / 1920, h / 1080);
-    stage.style.transform = `translate(-50%, -50%) ${rotated ? 'rotate(90deg) ' : ''}scale(${k})`;
+    if (touch) {
+      // iOS rasteriza cada capa animada a 1920×1080 × densidad (≈80 MB) si se escala con transform; con zoom mide lo que se ve
+      stage.style.transform = 'none'; stage.style.zoom = k;
+      stage.style.left = Math.max(0, (w - 1920 * k) / 2) / k + 'px';
+      stage.style.top = Math.max(0, (h - 1080 * k) / 2) / k + 'px';
+    } else stage.style.transform = `translate(-50%, -50%) ${rotated ? 'rotate(90deg) ' : ''}scale(${k})`;
     document.body.classList.toggle('rotated', rotated);
   };
   addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250));

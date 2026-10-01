@@ -186,10 +186,10 @@
 /* teléfono: sin capas de grano/polvo (rendimiento) */
 @media (pointer: coarse) and (max-width: 900px) { #grain, #dust { display: none; } }
 
-/* teléfono: sin filtros (blur/drop-shadow) ni cámara continua. En iOS cada filtro crea una capa del tamaño del escenario escalado y la pestaña se cierra por memoria */
-@media (pointer: coarse) and (max-width: 900px) {
-  .r, .r.on, .r.off, .words .w, .words.on .w, .words.off, .draw, .draw.off { filter: none !important; }
-  .scene img, .scene .abs, .scene svg, .scene path, #objects .obj, #objects .obj img { filter: none !important; }
-  .cam, .breath, .faro { animation: none !important; }
-  #objects .obj, .scene * { will-change: auto !important; }
-}
+/* táctiles (iPhone/iPad): sin filtros ni animaciones infinitas. En WebKit cada filtro o capa animada pide memoria de GPU propia y la pestaña se cierra */
+html.touch #grain, html.touch #dust { display: none; }
+html.touch .r, html.touch .r.on, html.touch .r.off, html.touch .words .w, html.touch .words.on .w, html.touch .words.off,
+html.touch .draw, html.touch .draw.off, html.touch .scene *, html.touch #objects * { filter: none !important; will-change: auto !important; }
+html.touch .paint.drift img, html.touch .cam, html.touch .breath, html.touch .faro, html.touch .nube, html.touch .swing, html.touch .amb,
+html.touch .scene *::before, html.touch .scene *::after { animation: none !important; }
+html.touch .scene:not(.is-active):not(.is-leaving) .r, html.touch .scene:not(.is-active):not(.is-leaving) .words .w { transition: none !important; }
