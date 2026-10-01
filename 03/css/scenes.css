@@ -185,3 +185,11 @@
 
 /* teléfono: sin capas de grano/polvo (rendimiento) */
 @media (pointer: coarse) and (max-width: 900px) { #grain, #dust { display: none; } }
+
+/* teléfono: sin filtros (blur/drop-shadow) ni cámara continua. En iOS cada filtro crea una capa del tamaño del escenario escalado y la pestaña se cierra por memoria */
+@media (pointer: coarse) and (max-width: 900px) {
+  .r, .r.on, .r.off, .words .w, .words.on .w, .words.off, .draw, .draw.off { filter: none !important; }
+  .scene img, .scene .abs, .scene svg, .scene path, #objects .obj, #objects .obj img { filter: none !important; }
+  .cam, .breath, .faro { animation: none !important; }
+  #objects .obj, .scene * { will-change: auto !important; }
+}
