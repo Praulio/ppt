@@ -6,9 +6,9 @@ Colección de presentaciones HTML de Rogelio. El sitio público es `https://deus
 | --- | --- | --- | --- |
 | 00 | Corazón inquieto | Remaster 2026-09-24 | `https://deusvult.pages.dev/00/` |
 | 01 | Dinero, ego y verdad | 2026-09-15 | `https://deusvult.pages.dev/01/` |
-| 02 | Confiar sin controlar | 2026-09-23 | `https://deusvult.pages.dev/02/` |
-| 02 · motion A | Confiar sin controlar · Claroscuro cinematográfico | 2026-09-25 | `https://deusvult.pages.dev/02/motion-a/` |
-| 02 · motion B | Confiar sin controlar · Libro de horas visionario | 2026-09-25 | `https://deusvult.pages.dev/02/motion-b/` |
+| 02 | Confiar sin controlar | 2026-09-23 | se publica como motion B2 |
+| 02 · motion A | Confiar sin controlar · Claroscuro cinematográfico | 2026-09-25 | solo en el repo (no publicada) |
+| 02 · motion B | Confiar sin controlar · Libro de horas visionario | 2026-09-25 | solo en el repo (no publicada) |
 | 02 · motion B2 | Confiar sin controlar · Libro de horas, secuencias autoplay | 2026-09-27 | `https://deusvult.pages.dev/02/motion-b2/` |
 | 03 | Discernir (motion, 22 escenas) | 2026-09-30 | `https://deusvult.pages.dev/03/` |
 
