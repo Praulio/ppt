@@ -1,64 +1,89 @@
 # Estándar de presentación · PPT
 
+Vigente desde la 03 (*Discernir*, 2026-10-01). **Toda presentación nueva se hace como la 03**: secuencias en motion, mismo estilo, misma UI, mismo motor. Las 00–02 conservan su formato de láminas estáticas como archivo; no son modelo para entregas nuevas. La referencia viva es `03/` (código, `BRIEF.md`, `ARTE.md`, `GUION.md`).
+
 ## 1. Del chat al relato
 
-El insumo es el chat completo que Rogelio preparó aparte. Separar hechos, citas, opiniones, preguntas y decisiones ya aprobadas. Registrar en `NN/BRIEF.md` un resumen editorial suficiente para reproducir la presentación. El repositorio es público: no incorporar por defecto la transcripción íntegra ni datos privados del chat. Identificar una pregunta central que el público recuerde al salir. Investigar los datos que sostienen afirmaciones históricas, técnicas o de actualidad y enlazar fuentes directas en el guion o en `ARTE.md`. Indicar lo que sea interpretación del presentador.
+El insumo es el chat completo que Rogelio preparó aparte. Separar hechos, citas, opiniones, preguntas y decisiones aprobadas. Registrar en `NN/BRIEF.md` lo necesario para reproducir la presentación: propósito, tesis, enfoque narrativo, **límites de precisión** (lo que no se puede afirmar, lo que es síntesis nuestra, lo hipotético) y una tabla de fuentes verificadas con fecha. El repo es público: no subir la transcripción íntegra ni datos privados.
 
-Proponer una secuencia de **21 láminas exactas**. El ritmo debe cambiar: escena, contexto, tensión, comparación, giro, aplicación y cierre. Una frase aislada no merece automáticamente una lámina. Las diapositivas llevan la idea que el público debe ver; el desarrollo oral vive en `GUION.md` y en las notas integradas del HTML.
+Una pregunta central que el público recuerde al salir. No inventar citas, hechos ni referencias; enlazar fuentes directas. Lo que sea interpretación del presentador va rotulado como síntesis. Respeto a Jesús, a los santos y a los personajes históricos.
 
-Una estructura inicial útil, ajustable al tema:
+El guion (`GUION.md`) dice por escena qué se ve, qué conviene decir y la transición. Las indicaciones de conducción («abrir conversación») nunca van en pantalla.
 
-| Láminas | Función |
-| --- | --- |
-| 01 | Portada y pregunta central |
-| 02–05 | Mundo, personaje o problema concreto |
-| 06–09 | Conflicto y decisión que lo cambia todo |
-| 10–14 | Espejo, contraste o explicación |
-| 15–18 | Conexión con la vida del grupo |
-| 19–21 | Libertad o consecuencia, pregunta y cierre |
+## 2. Formato: escenas en motion
 
-El guion debe incluir para cada número: qué se ve, qué conviene decir, transición y, si corresponde, una pausa o pregunta. Las indicaciones de conducción no deben aparecer en pantalla como «abrir conversación» o «compartir ahora». La pregunta misma debe abrir el diálogo con naturalidad.
+- **~20–22 escenas**, cada una una secuencia autónoma de 30–75 s (a 1×) que se reproduce sola y queda fija al final. Sin audio propio (la música es la compartida del sitio, §5).
+- La pantalla es el apuntador de Rogelio para improvisar: **pistas cortas, no párrafos**. El texto aparece con pausas, puede borrarse o transformarse.
+- Escenario fijo **1920×1080** (`#stage`) que escala a cualquier pantalla. Diseñar para una TV de 42″: títulos 70–200 px, texto principal 34–44 px, etiquetas ≥24 px. Si no cabe, se recorta texto, no la tipografía.
+- **Tempo por defecto 2×** (`+`/`−` de 0,5× a 3×).
 
-## 2. Arte que cuenta la historia
+### Mecánica de clic (no cambiar)
 
-Generar **ocho imágenes originales horizontales 16:9**. Su ubicación se decide por la narración; la presentación 01 usa las láminas 1, 3, 4, 7, 9, 13, 18 y 20. Cada imagen debe mostrar una acción, personaje, objeto o tensión reconocible en dos segundos. Buscar una escena que el público pueda recordar y describir después: quién está ahí, qué está pasando y qué cambió.
+- Un clic con la escena terminada pasa a la siguiente.
+- Un clic mientras se anima **acelera hasta el final de la PANTALLA en curso y se queda ahí**; el siguiente clic reanuda; otro clic durante el avance salta a la parada.
+- Una *pantalla* es todo lo que aparece junto antes de que otro contenido lo reemplace (`data-tx`) o cambie la escena. Se marca con `data-stops="seg,…"` en la `<section class="scene">`: **solo** un punto justo antes de cada reemplazo. Si todo se acumula sin reemplazarse, la escena no lleva `data-stops`. Nunca una parada por frase, chip o tarjeta.
+- Un texto que reemplaza a otro en el mismo lugar sale (`data-tx`) **antes** de que entre el siguiente (`data-t`); nunca se encima. Revisar cada parada con captura: una parada congela cualquier traslape.
+- Atributos del motor (ver cabecera de `03/js/deck.js`): `data-dur`, `data-stops`, `data-ph` (fases), `data-hold` (giro que espera clic), `data-k` (estira la escena), y en elementos `data-t` / `data-tx`. El estado es función pura del tiempo: `#escena@seg` reconstruye cualquier momento.
+- Controles de teclado: → / clic siguiente · ← anterior · Espacio pausa · `.` final · `+`/`−` tempo · N notas · F pantalla completa · B negro.
+- **Arrancar copiando `03/`** (`index.html`, `css/`, `js/deck.js`, `js/notes.js`) y reemplazar contenido; no reescribir el motor.
 
-La dirección visual predeterminada es **pintura realista de aire barroco**, con rostros humanos, gesto legible, luz dirigida y sombra profunda. Adaptarla al tema y a la época representada. El tratamiento pictórico puede ser barroco aunque la escena ocurra en otro siglo; la vestimenta, los objetos y la arquitectura deben investigar su propia época. Para escenas contemporáneas, mantener el mismo lenguaje de luz y emoción sin disfrazarlas de época.
+## 3. Arte: libro de horas visionario
 
-Antes de generar, investigar al menos dos referencias de museos o archivos fiables que expliquen una decisión concreta de composición. Anotar la URL y qué se aprendió. En la presentación 01, [*La cena en Emaús* de Caravaggio](https://www.nationalgallery.org.uk/paintings/michelangelo-merisi-da-caravaggio-the-supper-at-emmaus) orienta el uso de un instante de revelación, manos expresivas y luz sobre rostros; [*San Francisco en oración* de Zurbarán](https://www.museodelprado.es/coleccion/obra-de-arte/san-francisco-en-oracion/02ec1dc0-407a-413c-b02f-7082abedcfc4) orienta la soledad contemplativa. Son referencias de lenguaje visual, no imágenes para copiar.
+Dirección elegida por Rogelio y congelada: pintura simbólica en temple, acuarela y pan de oro sobre vitela; paleta **lapislázuli, bermellón, esmeralda, oro y marfil**; luminosa, no claroscuro realista. Referencias de lenguaje: Blake, Redon, Hilma af Klint, iconos bizantinos, *Très Riches Heures*. No sesgarla hacia El Principito. Detalle de fuentes, paleta y movimiento: `02/motion-b/DIRECCION.md` y `03/ARTE.md`.
 
-Cada prompt debe especificar sujeto, acción, lugar, época, emoción, fuente de luz, composición horizontal y espacio oscuro o claro para texto. Evitar texto incrustado, iconografía sentimental, manos imposibles, detalles históricos inverosímiles y símbolos abstractos que sustituyan la escena. Revisar cada generación antes de incorporarla. Documentar las ocho en `NN/ARTE.md`.
+- **Pinturas de escena** 3:2 (1536×1024) con Codex (`gen_image_codex.sh`, costo 0), con el mismo sufijo de estilo de `03/ARTE.md` y la época investigada. Revisar cada una: manos de más (la portada de la 03 salió con tres), banderas o símbolos anacrónicos, texto incrustado.
+- **Motion graphics nunca como SVG plano** («se ven chafísimos»). Método del Content Machine (kit `rich`): hojas de 2–3 objetos con fondo transparente (una imagen ya aprobada como referencia de estilo), recorte con `crop_sheet.py` / `split_row.py`, y **cada sprite se anima por separado** (resorte al asentarse, caída con rebote, brillo, deriva). Sprites en `NN/assets/sp/`.
+- Todo en **WebP**; originales y logs en `NN/_gen/` (ignorado por git, excluido del despliegue).
+- Documentar en `NN/ARTE.md`: referencias con URL y qué se tomó, tabla de assets, regeneraciones y por qué.
+- Portada para el menú: `assets/coverNN.webp` en la raíz, mismo estilo.
 
-## 3. Legibilidad en sala
+## 4. Celular y iPhone (obligatorio en cada entrega)
 
-Diseñar y probar a **1920×1080** y **1366×768**, ambas en 16:9. La referencia física es una televisión de 42 pulgadas vista desde una sala de conferencias. Como guía a 1920×1080: títulos de aproximadamente 70–100 px, texto principal de 34–42 px, texto secundario esencial de 28–34 px y etiquetas de 24 px o más. Los controles y notas ocultas pueden ser menores porque no forman parte del relato que debe leerse desde el fondo.
+En celular se ve **la misma presentación**, horizontal, más pequeña, con la barra inferior de `music/player.js`: ← a la izquierda, inicio y sonido al centro, → a la derecha. Las flechas hacen exactamente lo mismo que el clic de computadora (avanzar / acelerar la pantalla). Nunca girar el escenario 90° ni hacer una versión distinta. Para eso el motor expone `window.DECK = { next, prev }`.
 
-Si algo no cabe, recortar texto, reordenar la composición o pasar detalle al guion. No resolverlo haciendo ilegible la letra. Evitar párrafos sobre fotografías complejas; reservar una zona de bajo detalle y poner un velo de contraste detrás del texto. Respetar 16:9, márgenes de seguridad y consistencia de navegación.
+**Lecciones de iOS (Safari y Chrome de iPhone usan el mismo motor, WebKit).** «Can't open this page» / «Esta página tuvo un problema» no es la red: la pestaña se quedó sin memoria y el sistema la cerró. Pasó con la 03 y con el reproductor. Reglas:
 
-## 4. Lectura en celular y tablet
+1. **Escalar con `zoom` en táctiles, nunca con `transform: scale`.** WebKit rasteriza cada capa animada dentro de un escenario reducido con `transform` a su tamaño original × densidad (3×): una pintura de 1920×1080 con deriva ≈ 80 MB. Con `zoom` la capa mide lo que se ve (< 1 MB). Está en `fit()` de `03/js/deck.js` (rama `touch`); en computadora sigue `transform`.
+2. **En táctiles (`html.touch`): sin filtros ni animaciones infinitas.** Ni `filter: blur()` en apariciones, ni `drop-shadow`, ni deriva de pinturas, cámara, brillos o vaivenes en bucle, ni `will-change`. Grano y polvo (`mix-blend-mode`, canvas) apagados. Ver el bloque final de `03/css/scenes.css`. Las apariciones (opacidad y desplazamiento) sí se quedan.
+3. **Imágenes perezosas por escena:** `<img data-src>`; el motor carga la escena actual y vecinas y descarga las lejanas (`loadAround`).
+4. **Audio en streaming, nunca decodificado completo.** `decodeAudioData` de una pista de 3 min ocupa ~67 MB. El reproductor usa `<audio>` + `MediaElementSource`. Cloudflare Pages no responde rangos de bytes (que iOS exige para audio), así que cada pista se baja entera como blob (~3 MB) y la siguiente se adelanta.
+5. **iOS solo deja arrancar audio dentro del propio toque:** al primer gesto se desbloquean los `<audio>` y la pista entra cuando termina de bajar. No auto-descartar la entrada por tiempo en red lenta.
+6. Un desbordamiento de ancho (la 02 se inflaba a 975 px) también rompe el móvil: `html, body` fijos con `overflow: hidden` y contenedor `#vp`.
 
-La vista de sala conserva la composición horizontal 16:9. En pantallas estrechas o de poca altura, **no reducir la lámina completa como miniatura**: convertir cada lámina en una página vertical legible. La imagen debe seguir ocupando un momento visual claro —habitualmente el 40–45 % superior de la pantalla— y el texto principal debe quedar en una zona de contraste propio, no encima de una pintura cargada. Mantener el encuadre del sujeto al recortar; revisar cada imagen en móvil y ajustar `object-position` por escena cuando haga falta.
+**Cómo comprobarlo** (Chrome de escritorio no reproduce estos límites):
+- WebKit real con Playwright: `npx playwright install webkit` y abrir la página con `devices['iPhone 15']` y `devices['iPhone 15 landscape']`; revisar que `html.touch` esté activo, el escenario centrado, sin errores de consola, y avanzar varias escenas.
+- En Chrome con emulación móvil, contar elementos con filtro (`getComputedStyle(e).filter !== 'none'`): en táctil deben ser ~0.
+- Tamaños: 390×844, 844×390, 360×640 y tablet vertical; sin scroll horizontal ni barra encima del contenido.
+- La confirmación final es Rogelio en su iPhone; decirlo así al entregar.
 
-Los títulos móviles deben partir aproximadamente de 36–42 px, el texto principal de 21–25 px y el texto secundario de 17–19 px. Si hay mucho contenido, permitir desplazamiento **dentro de la lámina** sin que se pierda texto; no disminuir la fuente para encajarlo todo en un solo alto de pantalla. Respetar los márgenes laterales, la zona segura inferior y las preferencias de movimiento reducido. Reservar una franja inferior **fuera del área desplazable del contenido**: dos botones táctiles discretos de al menos 44×44 px pueden vivir ahí, pero nunca encima del texto, las tarjetas o la oración final. Evitar una barra sólida que domine la composición. El toque sobre el texto o el desplazamiento vertical no debe cambiar accidentalmente de lámina. Conservar teclado, notas, hash y pantalla completa para quien los use.
+## 5. El sitio: Deus Vult
 
-La adaptación móvil es parte de cada entrega, no una mejora opcional posterior. Comprobar portada, láminas visuales, láminas densas y cierre en **390×844**, **360×640**, **844×390** y una tablet vertical, además de los dos tamaños de sala. Verificar que no haya desplazamiento horizontal, texto tapado por navegación, imágenes aplastadas ni enlaces inaccesibles.
+- **Landing** `index.html`: Pantocrátor, entrada de puertas de oro sobre muro de mosaicos (solo si el navegador bloquea audio y no se entró en las últimas 24 h; sin botón de sonido en la entrada), y menú de tarjetas tipo revista sobre una nave de catedral serena. El fondo siempre es arte, tenue, que nunca compite con las tarjetas; nada de barras de color vacías en ningún aspecto de pantalla.
+- **Tarjeta nueva**: copiar un `<a class="mag">` en `#rack` con `href="NN/"`, `coverNN.webp`, `Nº NN`, fecha y una línea de descripción; la más reciente va primero (`--i:0`).
+- **Música compartida** `music/player.js`, incluida al final de cada presentación con `<script src="../music/player.js"></script>`: 4 pistas en bucle con cruce de 5 s; al refrescar empieza la pista 1 desde el coro, al navegar entre páginas retoma donde iba; un solo botón discreto de silencio y el de inicio (casita) que se desvanecen con el cursor en computadora. La música nunca se corta. Pistas nuevas: mp3 normalizado a ~−19 LUFS en `music/` y una línea en `TRACKS`. Estilo de las canciones: canto gregoriano/bizantino sereno y luminoso, sin percusión de guerra.
+- El navegador bloquea audio hasta un clic, toque o tecla; ninguna página puede saltarse eso (la entrada de puertas existe por eso).
 
-## 5. Paquete por entrega
+## 6. Paquete por entrega
 
 ```text
 NN/
-  BRIEF.md      Tesis, público, decisiones y fuentes publicables del chat
-  GUION.md      Texto de exposición con 21 secciones numeradas
-  ARTE.md       Ocho escenas, prompts, referencias y fuentes
-  index.html    Presentación estática con notas y navegación
-  mobile.css    Composición vertical y controles táctiles
-  assets/       01-*.png ... 08-*.png
+  BRIEF.md      Propósito, tesis, límites de precisión, fuentes verificadas
+  GUION.md      Qué se ve y qué decir por escena
+  ARTE.md       Referencias, assets, sprites, regeneraciones
+  index.html    Escenas (copiado de 03/)
+  css/          fonts.css, deck.css, scenes.css (con el bloque html.touch)
+  js/           deck.js (motor de 03), notes.js
+  assets/       pinturas .webp, sp/ sprites, fonts/
+  _gen/         originales y logs (no se publica)
+assets/coverNN.webp   portada del menú
 ```
 
-La transcripción completa se conserva en el chat de origen. Si hace falta guardar una copia privada, hacerlo fuera de este repositorio público. No reconstruir una transcripción fingida.
+## 7. Comprobación y publicación
 
-## 6. Comprobación y publicación
+Antes de entregar:
+- Todas las escenas a 1920×1080 y 1366×768 en varios momentos, sin errores de consola, sin textos encimados en ninguna parada.
+- Script de clics: cada pantalla se completa con un solo clic y el recorrido llega al final.
+- Lo de §4 en WebKit con iPhone vertical y horizontal.
+- Textos en pantalla contra los límites de precisión del `BRIEF.md`.
 
-Antes de publicar, comprobar que hay 21 láminas, ocho imágenes locales 16:9, rutas relativas válidas, texto sin recortes ni solapamientos y tamaño suficiente en sala y móvil. Recorrer en navegador una selección de láminas densas, visuales y de cierre en todos los tamaños del apartado 4. Probar flechas, controles táctiles, desplazamiento vertical, pantalla completa, hash `#slide=N` y notas. Revisar que el índice enlaza a la entrega y que el guion está completo.
-
-Publicar en `main` del repo `Praulio/ppt`, con GitHub Pages desde `/`. La forma pública es `https://praulio.github.io/ppt/NN/`; no se cambia por la fecha ni por el título. Después del push, esperar a que Pages termine y abrir esa URL pública para verificar HTML e imágenes. Sólo entonces decir que está lista para presentar.
+Publicar **solo cuando Rogelio lo pida**: agregar la carpeta nueva a la lista de `rsync` de `deploy.sh` (hoy copia `00 01 03` y `02/motion-b2` explícitamente; si no se agrega, la entrega no sube), la tarjeta al menú y la fila a `README.md`; luego `./deploy.sh`. El sitio es `https://deusvult.pages.dev/NN/`. Verificar en el sitio real (recarga forzada: el CSS queda en caché) antes de decir que está lista. Commit de las fuentes en `main`.

@@ -1,16 +1,16 @@
 # PPT · presentaciones para exponer
 
-Colección de presentaciones HTML de Rogelio. El índice público vive en `https://praulio.github.io/ppt/`. Cada entrega tiene un número permanente y una dirección fácil de escribir:
+Colección de presentaciones HTML de Rogelio. El sitio público es `https://deusvult.pages.dev/` (landing Deus Vult con menú de tarjetas y música compartida). Cada entrega tiene un número permanente y una dirección fácil de escribir:
 
 | Nº | Presentación | Fecha | Enlace |
 | --- | --- | --- | --- |
-| 00 | Corazón inquieto | Remaster 2026-09-24 | `https://praulio.github.io/ppt/00/` |
-| 01 | Dinero, ego y verdad | 2026-09-15 | `https://praulio.github.io/ppt/01/` |
-| 02 | Confiar sin controlar | 2026-09-23 | `https://praulio.github.io/ppt/02/` |
-| 02 · motion A | Confiar sin controlar · Claroscuro cinematográfico | 2026-09-25 | `https://praulio.github.io/ppt/02/motion-a/` |
-| 02 · motion B | Confiar sin controlar · Libro de horas visionario | 2026-09-25 | `https://praulio.github.io/ppt/02/motion-b/` |
-| 02 · motion B2 | Confiar sin controlar · Libro de horas, secuencias autoplay | 2026-09-27 | `https://praulio.github.io/ppt/02/motion-b2/` |
-| 03 | Discernir (motion, 22 escenas) | 2026-09-30 | `https://praulio.github.io/ppt/03/` |
+| 00 | Corazón inquieto | Remaster 2026-09-24 | `https://deusvult.pages.dev/00/` |
+| 01 | Dinero, ego y verdad | 2026-09-15 | `https://deusvult.pages.dev/01/` |
+| 02 | Confiar sin controlar | 2026-09-23 | `https://deusvult.pages.dev/02/` |
+| 02 · motion A | Confiar sin controlar · Claroscuro cinematográfico | 2026-09-25 | `https://deusvult.pages.dev/02/motion-a/` |
+| 02 · motion B | Confiar sin controlar · Libro de horas visionario | 2026-09-25 | `https://deusvult.pages.dev/02/motion-b/` |
+| 02 · motion B2 | Confiar sin controlar · Libro de horas, secuencias autoplay | 2026-09-27 | `https://deusvult.pages.dev/02/motion-b2/` |
+| 03 | Discernir (motion, 22 escenas) | 2026-09-30 | `https://deusvult.pages.dev/03/` |
 
 ## Estructura
 
@@ -28,7 +28,8 @@ AGENTS.md            Instrucciones breves para futuras sesiones de Codex
 00/                 Remaster de «Corazón inquieto»: 30 láminas, arte nuevo y guion público abreviado
 02/                 Presentación «Confiar sin controlar», con la misma estructura
 03/                 Discernir: secuencias en motion (22 escenas) con sprites pintados
-04/                 Próxima presentación, cuando exista un nuevo chat
+music/              Reproductor compartido (player.js) y las 4 pistas
+04/                 Próxima presentación: se hace como la 03 (ver ESTANDAR.md)
 ```
 
 ## Cómo pedir la siguiente
@@ -43,9 +44,4 @@ La entrega `00` es una excepción de archivo: conserva el arco narrativo y las 3
 
 ## Publicación
 
-GitHub Pages publica la rama `main` desde la raíz del repo. Al terminar una entrega, se actualiza el índice, se comprueba en navegador a 1920×1080, 1366×768 y los tamaños móviles de `ESTANDAR.md`, se hace `git push` y se verifica la URL pública del número nuevo. El push por sí solo no confirma que la página se pueda presentar.
-
-
-## Publicación
-
-Sitio: https://deusvult.pages.dev/ (Cloudflare Pages). `./deploy.sh` publica; `praulio.github.io/ppt` redirige al sitio nuevo desde la rama `gh-redirect`.
+Sitio: https://deusvult.pages.dev/ (Cloudflare Pages). `./deploy.sh` publica (agregar ahí la carpeta de cada entrega nueva); `praulio.github.io/ppt` redirige al sitio nuevo desde la rama `gh-redirect`. Antes de publicar, la comprobación de `ESTANDAR.md` §7, incluida la prueba de iPhone en WebKit.
