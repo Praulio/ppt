@@ -64,6 +64,6 @@ La gracia no anula la libertad: la sana. Agustín no le quita al hombre la respo
 
 Los tres clips arrancan solos al entrar a su escena, dentro del mismo clic. La música compartida baja y se pausa mientras suena el clip, y vuelve al terminar. Espacio pausa el clip. Si el navegador bloquea el sonido, aparece «toca para escuchar» y el siguiente clic reproduce el clip en vez de avanzar.
 
-## Publicación (pendiente de orden de Rogelio)
+## Publicación
 
-Para publicar: agregar `04` a la línea `rsync` de `deploy.sh` y `assets/cover04.webp` a la línea `cp`, tarjeta en `index.html`, fila en `README.md`. **Ojo:** el `rsync` copiaría `04/_insumos/` (≈ 56 MB de clips originales, sin licencia para publicarlos). Hay que agregar `--exclude _insumos` antes de publicar.
+Publicada el 7 de octubre de 2026 en `https://deusvult.pages.dev/04/`. `deploy.sh` incluye `04` y excluye `_insumos` (clips originales del reel, ≈ 56 MB).

@@ -11,6 +11,7 @@ Colección de presentaciones HTML de Rogelio. El sitio público es `https://deus
 | 02 · motion B | Confiar sin controlar · Libro de horas visionario | 2026-09-25 | solo en el repo (no publicada) |
 | 02 · motion B2 | Confiar sin controlar · Libro de horas, secuencias autoplay | 2026-09-27 | `https://deusvult.pages.dev/02/motion-b2/` |
 | 03 | Discernir (motion, 22 escenas) | 2026-09-30 | `https://deusvult.pages.dev/03/` |
+| 04 | Da lo que mandas: Agustín y Pelagio (motion, 17 escenas) | 2026-10-07 | `https://deusvult.pages.dev/04/` |
 
 ## Estructura
 
@@ -29,7 +30,7 @@ AGENTS.md            Instrucciones breves para futuras sesiones de Codex
 02/                 Presentación «Confiar sin controlar», con la misma estructura
 03/                 Discernir: secuencias en motion (22 escenas) con sprites pintados
 music/              Reproductor compartido (player.js) y las 4 pistas
-04/                 Próxima presentación: se hace como la 03 (ver ESTANDAR.md)
+04/                 Da lo que mandas: Agustín y Pelagio, 17 escenas en motion con tres clips del reel
 ```
 
 ## Cómo pedir la siguiente
