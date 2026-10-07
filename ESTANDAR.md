@@ -19,13 +19,14 @@ El guion (`GUION.md`) dice por escena qué se ve, qué conviene decir y la trans
 
 ### Mecánica de clic (no cambiar)
 
+- **Regla obligatoria (Rogelio, 7 oct 2026): la única animación automática es la que LLENA la pantalla** (aparece contenido nuevo sin quitar nada). Todo paso que **quite** información o **reemplace** lo anterior (`data-tx`, cambio de pantalla) se detiene y espera el clic (→ / `DECK.next`); nunca avanza solo, ni a tempo normal. En el motor desde la 04, cada `data-stops` es una espera real: la escena se detiene ahí aunque nadie haya hecho clic (antes sólo se detenía al acelerar). Cada `data-tx` necesita una parada antes, después de que la pantalla terminó de llenarse.
 - Un clic con la escena terminada pasa a la siguiente.
 - Un clic mientras se anima **acelera hasta el final de la PANTALLA en curso y se queda ahí**; el siguiente clic reanuda; otro clic durante el avance salta a la parada.
 - Una *pantalla* es todo lo que aparece junto antes de que otro contenido lo reemplace (`data-tx`) o cambie la escena. Se marca con `data-stops="seg,…"` en la `<section class="scene">`: **solo** un punto justo antes de cada reemplazo. Si todo se acumula sin reemplazarse, la escena no lleva `data-stops`. Nunca una parada por frase, chip o tarjeta.
 - Un texto que reemplaza a otro en el mismo lugar sale (`data-tx`) **antes** de que entre el siguiente (`data-t`); nunca se encima. Revisar cada parada con captura: una parada congela cualquier traslape.
 - Atributos del motor (ver cabecera de `03/js/deck.js`): `data-dur`, `data-stops`, `data-ph` (fases), `data-hold` (giro que espera clic), `data-k` (estira la escena), y en elementos `data-t` / `data-tx`. El estado es función pura del tiempo: `#escena@seg` reconstruye cualquier momento.
 - Controles de teclado: → / clic siguiente · ← anterior · Espacio pausa · `.` final · `+`/`−` tempo · N notas · F pantalla completa · B negro.
-- **Arrancar copiando `03/`** (`index.html`, `css/`, `js/deck.js`, `js/notes.js`) y reemplazar contenido; no reescribir el motor.
+- **Arrancar copiando `04/`** (`index.html`, `css/`, `js/deck.js`, `js/notes.js`; `js/clips.js` si hay video) y reemplazar contenido; no reescribir el motor. El motor de la 04 es el de la 03 más la espera en cada parada.
 
 ## 3. Arte: libro de horas visionario
 
@@ -83,6 +84,7 @@ assets/coverNN.webp   portada del menú
 Antes de entregar:
 - Todas las escenas a 1920×1080 y 1366×768 en varios momentos, sin errores de consola, sin textos encimados en ninguna parada.
 - Script de clics: cada pantalla se completa con un solo clic y el recorrido llega al final.
+- Sin clics: dejar correr cada escena y comprobar que se detiene en cada parada y que ningún texto desaparece sin clic.
 - Lo de §4 en WebKit con iPhone vertical y horizontal.
 - Textos en pantalla contra los límites de precisión del `BRIEF.md`.
 

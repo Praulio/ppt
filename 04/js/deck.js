@@ -109,6 +109,7 @@
     cur = i; t = tt;
     const m = meta[i];
     released = m.hold === null || tt > m.hold || !!opts.release;
+    if (m.stops.some((x) => x < m.dur && Math.abs(x - tt) < 1e-6)) parked = tt;      // en una parada también se espera el clic
     void stage.offsetWidth; getComputedStyle(stage).opacity;
     requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('snap')));
     afterScene();
@@ -145,6 +146,8 @@
       let nt = t + dt * tempo * (ff ? FF : 1);
       if (m.hold !== null && !released && nt >= m.hold) nt = m.hold;
       if (nt > m.dur) nt = m.dur;
+      /* regla: lo que quita o reemplaza contenido nunca avanza solo; también a tempo normal la escena espera el clic en cada parada */
+      if (!ff) { const st = m.stops.find((x) => x < m.dur && x > t + 1e-6 && x <= nt); if (st !== undefined) { nt = st; parked = st; } }
       if (ff) { const tg = ffTg; if (nt >= tg) { nt = tg; ff = false; if (parksAt(m, tg)) parked = tg; setTempoVar(); } }
       if (nt !== t) { t = nt; apply(cur, t); }
     }
