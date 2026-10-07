@@ -22,6 +22,8 @@
   const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* */ } } };
 
   let muted = ls.get(MUTE) === '1', started = false, playing = false, leaving = false;
+  let ducked = false, duckT = 0;      // un video con sonido propio (clips de la 04) baja la música mientras suena
+  const level = () => (muted ? 0 : ducked ? VOL * .06 : VOL);
   /* Streaming: dos <audio> (A y B) pasan por un GainNode cada uno. Nada se decodifica completo en memoria
      (decodificar 4 pistas de 3 min tumbaba la pestaña en iPhone). El cruce entre pistas es de potencia constante. */
   const ctx = new AC(), master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
@@ -67,14 +69,23 @@
     beginning = false;      // bloqueado hasta un gesto: se reintenta en el siguiente
     started = true; playing = true; setIcon();
     const t = ctx.currentTime; v.g.gain.setValueAtTime(1, t);
-    master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0, t); master.gain.linearRampToValueAtTime(muted ? 0 : VOL, t + fade);
+    master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0, t); master.gain.linearRampToValueAtTime(level(), t + fade);
+    if (ducked) duck(true);      // arrancó mientras ya sonaba un video
+  }
+  /* un video con sonido (clips de la 04): la música baja, se pausa y se suspende su motor de audio
+     (en Safari un AudioContext activo frena el video); al terminar el video, vuelve */
+  function duck(on) {
+    ducked = !!on; if (!started || leaving) return; clearTimeout(duckT);
+    const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(level(), t, on ? .2 : .9);
+    if (on) duckT = setTimeout(() => { if (!ducked || crossing) return; playing = false; V.forEach((v) => v.el.pause()); ctx.suspend().catch(() => {}); }, 900);
+    else if (!playing) { ctx.resume().catch(() => {}); V[cur].el.play().then(() => { playing = true; }).catch(() => {}); }
   }
   /* iOS solo deja llamar play() dentro del propio gesto: en el primer toque se "desbloquean" los dos <audio> con un silencio mínimo,
      y después, cuando la pista termina de bajar, play() ya está permitido. */
   const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   let unlocked = false;
   function unlock() { if (unlocked) return; unlocked = true; V.forEach((v) => { if (!v.el.src) { v.el.src = SILENCE; const pr = v.el.play(); if (pr && pr.catch) pr.catch(() => { unlocked = false; }); } }); }
-  async function wake() { unlock(); try { await ctx.resume(); } catch (e) { /* */ } begin(); }
+  async function wake() { unlock(); if (ducked && started) return; try { await ctx.resume(); } catch (e) { /* */ } begin(); }
   begin();          // por defecto intenta sonar al cargar (el navegador lo permite solo con permiso del sitio)
 
   /* botón */
@@ -94,7 +105,7 @@
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (!started) { muted = false; ls.set(MUTE, '0'); wake(); }
-    else { muted = !muted; ls.set(MUTE, muted ? '1' : '0'); master.gain.setTargetAtTime(muted ? 0 : VOL, ctx.currentTime, .18); }
+    else { muted = !muted; ls.set(MUTE, muted ? '1' : '0'); master.gain.setTargetAtTime(level(), ctx.currentTime, .18); }
     setIcon();
   });
   ['pointerdown', 'pointerup', 'click', 'keydown', 'touchstart', 'touchend'].forEach((ev) => addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.pm-btn')) return; wake(); }, { passive: true }));
@@ -151,7 +162,8 @@
   /* al abrir otra página: baja suave (se retoma sola al llegar) */
   window.PPTMusic = {
     leave(ms = 800) { if (!playing || leaving) return; leaving = true; save(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, ms / 3000); },
-    state: () => ({ started, muted, ctx: ctx.state, where: where(), gain: master.gain.value }),
+    duck,
+    state: () => ({ started, muted, ducked, playing, crossing, ctx: ctx.state, where: where(), gain: master.gain.value }),
     seek: async (i, pos) => { const v = V[cur]; await use(v, i, pos); await v.el.play(); v.g.gain.setValueAtTime(1, ctx.currentTime); },      // para pruebas
   };
 })();
