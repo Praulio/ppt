@@ -138,7 +138,12 @@
     .pm-nav{position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));z-index:2147482999;background:linear-gradient(rgba(5,7,26,.0),rgba(5,7,26,.9) 38%,#05071a);border-top:1px solid rgba(227,176,75,.18)}
     .pm-nav button{position:absolute;bottom:calc(.4rem + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#f3dfa0;font:400 1.25rem/1 system-ui,sans-serif;
       background:rgba(7,11,44,.7);border:1.2px solid rgba(227,176,75,.6);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-    .pm-nav button:active{background:rgba(227,176,75,.25)}.pm-nav .pm-prev{left:.75rem}.pm-nav .pm-next{right:.75rem}`;
+    .pm-nav button:active{background:rgba(227,176,75,.25)}.pm-nav .pm-prev{left:.75rem}.pm-nav .pm-next{right:.75rem}
+    html.pm-fs .pm-home{left:calc(50% - 66px)}html.pm-fs .pm-btn{left:calc(50% - 20px)}
+    .pm-nav .pm-full{left:calc(50% + 26px);width:40px;height:40px;bottom:calc(.5rem + env(safe-area-inset-bottom));z-index:2147483001}.pm-full svg{width:18px;height:18px}.pm-full .in{display:none}.pm-full.on .in{display:block}.pm-full.on .out{display:none}
+    .pm-toast{position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483002;width:max-content;max-width:min(88vw,420px);padding:.7rem 1rem;border-radius:12px;
+      background:rgba(7,11,44,.94);border:1.2px solid rgba(227,176,75,.6);color:#f3dfa0;font:500 15px/1.35 system-ui,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+    .pm-toast.show{opacity:1;pointer-events:auto}`;
   document.head.appendChild(nv);
   function setupNav() {
     const on = touchy() && !onLanding, root = document.documentElement;
@@ -151,8 +156,33 @@
       bar.innerHTML = '<button class="pm-prev" type="button" aria-label="Anterior">←</button><button class="pm-next" type="button" aria-label="Siguiente">→</button>';
       bar.querySelector('.pm-prev').addEventListener('click', (e) => { e.stopPropagation(); window.DECK.prev(); });
       bar.querySelector('.pm-next').addEventListener('click', (e) => { e.stopPropagation(); window.DECK.next(); });
+      /* pantalla completa: API de Fullscreen (Android, iPad, escritorio; con prefijo webkit). iPhone no la tiene para páginas:
+         ahí el botón explica cómo abrirla desde la pantalla de inicio. Ya abierta como app (standalone), el botón no aparece. */
+      const de = document.documentElement, fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+      const fsOk = !!(de.requestFullscreen || de.webkitRequestFullscreen) && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+      const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+      if (!app) {
+        const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'pm-full'; fb.setAttribute('aria-label', 'Pantalla completa');
+        fb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="out" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="in" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+        const sync = () => { fb.classList.toggle('on', !!fsEl()); setTimeout(() => window.dispatchEvent(new Event('resize')), 120); };
+        document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
+        let toast, tt;
+        fb.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (fsOk) {
+            if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+            const r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de); if (r && r.catch) r.catch(() => {});
+            return;
+          }
+          if (!toast) { toast = document.createElement('div'); toast.className = 'pm-toast'; toast.textContent = 'En iPhone: Compartir → Agregar a pantalla de inicio, y ábrela desde el ícono';
+            toast.addEventListener('click', (ev) => { ev.stopPropagation(); toast.classList.remove('show'); }); document.body.appendChild(toast); }
+          toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 6000);
+        });
+        bar.appendChild(fb);
+      }
       document.body.appendChild(bar);
     }
+    root.classList.toggle('pm-fs', !!(on && hasEngine && bar && bar.querySelector('.pm-full')));
     if (bar) bar.style.display = on && hasEngine ? '' : 'none';
     window.dispatchEvent(new Event('resize'));      // el motor recalcula el tamaño de la presentación sin la barra
   }

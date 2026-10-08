@@ -51,6 +51,7 @@
   /* sonido bloqueado: el primer gesto reproduce el clip (fase de captura: antes que el motor y que la barra del celular) */
   const resume = (e) => {
     if (!blocked || !active || blocked !== active) return;
+    if (e.target && e.target.closest && e.target.closest('.pm-full, .pm-btn, .pm-home, .pm-toast')) return;      // botones de la barra: no cuentan como «escuchar»
     if (e.type === 'keydown' && ![' ', 'ArrowRight', 'Enter', 'PageDown', 'ArrowDown'].includes(e.key)) return;
     e.stopImmediatePropagation(); e.preventDefault();
     const c = blocked; blocked = null; c.s.classList.remove('blocked');
