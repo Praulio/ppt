@@ -11,7 +11,9 @@ Colección de presentaciones HTML de Rogelio. El sitio público es `https://deus
 | 02 · motion B | Confiar sin controlar · Libro de horas visionario | 2026-09-25 | solo en el repo (no publicada) |
 | 02 · motion B2 | Confiar sin controlar · Libro de horas, secuencias autoplay | 2026-09-27 | `https://deusvult.pages.dev/02/motion-b2/` |
 | 03 | Discernir (motion, 22 escenas) | 2026-09-30 | `https://deusvult.pages.dev/03/` |
-| 04 | Da lo que mandas: Agustín y Pelagio (motion, 17 escenas) | 2026-10-07 | `https://deusvult.pages.dev/04/` |
+| 04 | Da lo que mandas: Agustín y Pelagio (motion, 17 escenas) | 2026-10-07 | **oculta hasta nueva orden** (ver nota abajo) |
+
+**La 04 está oculta del sitio público hasta nueva orden de Rogelio** (se presenta la semana siguiente). Sus fuentes siguen completas en `04/`; sólo se quitó de `deploy.sh` y del menú. Para volver a publicarla: en `deploy.sh` agregar `04` al `rsync` y `cover04` al `cp` (`cover0{1,2,3,4}`), restaurar su tarjeta en `index.html` (la del commit `25faa9f`, con `--i` recorridos), poner aquí su enlace `https://deusvult.pages.dev/04/` y correr `./deploy.sh`.
 
 ## Estructura
 
