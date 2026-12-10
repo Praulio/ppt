@@ -1,0 +1,42 @@
+/* Cuando se cae tu Roma (nº 06) · estilos de escena. Base común de 04/05; estado final = estilo estático; la entrada es transición. */
+#grain { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .35  0 0 0 1.1 -.2'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+
+/* pintura corrida a la derecha con borde izquierdo desvanecido (deja aire para el texto) */
+.paint.r55 img { inset: auto; right: 0; top: 28px; width: 1520px; height: 1013px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%); mask-image: linear-gradient(90deg, transparent 0, #000 26%); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 14px 16px; }
+.chip { display: inline-block; font-family: var(--f-sc); font-weight: 700; font-size: 38px; letter-spacing: .06em; padding: 8px 26px 12px;
+  border: 2px solid var(--gold); border-radius: 44px; color: var(--gold-hi); background: rgba(9,13,42,.78); }
+.chip.verm { border-color: var(--verm); color: var(--verm-hi); }
+.chip.emer { border-color: var(--emerald-hi); color: var(--emerald-hi); }
+.chip.ivory { border-color: rgba(246,238,219,.7); color: var(--ivory); }
+.plate { display: inline-block; padding: 16px 32px 18px; background: rgba(9,13,42,.82); border: 2px solid rgba(228,181,85,.8); outline: 1px solid rgba(228,181,85,.35); outline-offset: 6px; border-radius: 6px; }
+.plate.verm { border-color: rgba(227,71,42,.85); outline-color: rgba(227,71,42,.35); }
+.small { font-family: var(--f-body); font-weight: 500; font-size: 38px; line-height: 1.22; }
+.dim { color: var(--ivory-dim); }
+.strike.on::after, .on .strike::after { background: var(--verm); }
+
+/* esquineros dorados pintados en tarjetas y placas */
+.card::before, .plate::before, .card::after, .plate::after { content: ''; position: absolute; width: 64px; height: 78px; background: url(../assets/sp/esquina.webp) center/contain no-repeat; pointer-events: none; z-index: 2; }
+.card::before, .plate::before { left: -16px; top: -16px; }
+.card::after, .plate::after { right: -16px; bottom: -16px; transform: rotate(180deg); }
+.spr { position: absolute; display: block; filter: drop-shadow(0 14px 20px rgba(0,0,0,.5)); }
+.med2 { filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)); }
+.halo { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,226,150,.5), rgba(255,226,150,0)); }
+
+/* resorte: apariciones de sprites que se asientan con rebote */
+.r.spring { transform: translateY(-60px) scale(.9); transition: opacity calc(1.2s * var(--t)) var(--ease) var(--d, 0ms), transform calc(1.8s * var(--t)) cubic-bezier(.3,1.6,.45,1) var(--d, 0ms), filter calc(1.2s * var(--t)) var(--ease) var(--d, 0ms); }
+.r.drop { transform: translateY(-340px) rotate(-8deg); transition: opacity calc(.8s * var(--t)) linear var(--d, 0ms), transform calc(1.6s * var(--t)) cubic-bezier(.3,1.55,.45,1) var(--d, 0ms), filter calc(1s * var(--t)) var(--ease) var(--d, 0ms); }
+.r.spring.on, .r.drop.on { transform: var(--rest, none); }
+
+/* teléfono: sin capas de grano/polvo (rendimiento) */
+@media (pointer: coarse) and (max-width: 900px) { #grain, #dust { display: none; } }
+
+/* táctiles (iPhone/iPad): sin filtros ni animaciones infinitas. En WebKit cada filtro o capa animada pide memoria de GPU propia y la pestaña se cierra */
+html.touch #grain, html.touch #dust { display: none; }
+html.touch .r, html.touch .r.on, html.touch .r.off, html.touch .words .w, html.touch .words.on .w, html.touch .words.off,
+html.touch .draw, html.touch .draw.off, html.touch .scene *, html.touch #objects * { filter: none !important; will-change: auto !important; }
+html.touch .paint.drift img, html.touch .cam, html.touch .breath, html.touch .amb,
+html.touch .scene *::before, html.touch .scene *::after { animation: none !important; }
+html.touch .scene:not(.is-active):not(.is-leaving) .r, html.touch .scene:not(.is-active):not(.is-leaving) .words .w { transition: none !important; }

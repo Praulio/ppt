@@ -12,6 +12,7 @@ Colección de presentaciones HTML de Rogelio. El sitio público es `https://deus
 | 02 · motion B2 | Confiar sin controlar · Libro de horas, secuencias autoplay | 2026-09-27 | `https://deusvult.pages.dev/02/motion-b2/` |
 | 03 | Discernir (motion, 22 escenas) | 2026-09-30 | `https://deusvult.pages.dev/03/` |
 | 05 | El combate en tu cabeza: Padres del Desierto (motion, 19 escenas) | 2026-12-02 | `https://deusvult.pages.dev/05/` |
+| 06 | Cuando se cae tu Roma: La ciudad de Dios 1/3 (motion, 18 escenas) | 2026-12-09 | `https://deusvult.pages.dev/06/` |
 | 04 | Da lo que mandas: Agustín y Pelagio (motion, 17 escenas) | 2026-10-07 | `https://deusvult.pages.dev/04/` |
 
 ## Estructura

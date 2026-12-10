@@ -10,11 +10,11 @@ export CLOUDFLARE_API_TOKEN
 export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(curl -s -m 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"][0]["id"])')}"
 OUT="$(mktemp -d)"
 EXC=(--exclude _gen --exclude _review --exclude '*.md' --exclude '*.py' --exclude __pycache__ --exclude .DS_Store --exclude _insumos)
-rsync -a "${EXC[@]}" 00 01 03 04 05 music "$OUT"/
+rsync -a "${EXC[@]}" 00 01 03 04 05 06 music "$OUT"/
 mkdir -p "$OUT/02" "$OUT/assets"
 rsync -a "${EXC[@]}" 02/motion-b2 "$OUT/02/"
 cp index.html favicon.ico favicon-*.png apple-touch-icon.png "$OUT"/
-cp assets/cover0{1,2,3,4,5}.webp assets/dvl-bg.webp assets/dvl-christ.webp assets/dvl-star*.webp assets/puerta-izq.webp assets/puerta-der.webp assets/puertas-marco.webp assets/mosaico-*.webp assets/nave-serena.webp "$OUT/assets/"
+cp assets/cover0{1,2,3,4,5,6}.webp assets/dvl-bg.webp assets/dvl-christ.webp assets/dvl-star*.webp assets/puerta-izq.webp assets/puerta-der.webp assets/puertas-marco.webp assets/mosaico-*.webp assets/nave-serena.webp "$OUT/assets/"
 cat > "$OUT/_headers" <<'H'
 /music/*
   Cache-Control: public, max-age=31536000, immutable
